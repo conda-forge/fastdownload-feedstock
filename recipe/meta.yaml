@@ -1,5 +1,5 @@
 {% set name = "fastdownload" %}
-{% set version = "0.0.9" %}
+{% set version = "0.0.10" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/fastdownload-{{ version }}.tar.gz
-  sha256: 8adb482e7c9d3f96077a62eaa308917052ee9fef0196739286a505c5acdca938
+  sha256: aa34e23230a82c1ba818052d3284219d20859cb1a9c84b99008696475b45a4fa
 
 build:
   noarch: python
