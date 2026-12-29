@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  version: "0.0.12"
+
+package:
+  name: fastdownload
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/f/fastdownload/fastdownload-${{ version }}.tar.gz
+  sha256: 55248d7c1a9fa32337e86be34dc4121edc1f0c4aeb7a8a91fadd5c4af0007e89
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - fastprogress
+    - fastcore >=2.3.45
+
+tests:
+  - python:
+      imports:
+        - fastdownload
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/fastai/fastdownload/tree/master/
+  summary: A general purpose data downloading library.
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - giswqs
